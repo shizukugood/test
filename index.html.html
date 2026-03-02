@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shizuku | Official Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 背景動画 */
+        #bg-video {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -2;
+            object-fit: cover;
+        }
+
+        /* 動画の上にオーバーレイ */
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: -1;
+        }
+
+        .profile-card {
+            background: rgba(17, 18, 23, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            width: 350px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .discord-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 20px 0;
+            text-align: left;
+            border: 1px solid rgba(88, 101, 242, 0.2);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #5865f2;
+        }
+
+        .status-text {
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .activity-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        #game-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+        }
+
+        .activity-detail {
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px;
+            text-decoration: none;
+            color: #fff;
+            border-radius: 12px;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-yt { border-left: 4px solid #ff0000; }
+        .btn-discord { border-left: 4px solid #5865f2; }
+    </style>
+</head>
+<body>
+
+    <!-- 背景動画（音なし・自動再生・ループ） -->
+    <video id="bg-video" autoplay muted loop playsinline>
+        <source src="bg_mp4.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <div class="profile-card">
+        <h1>shizuku</h1>
+
+        <div class="discord-box">
+            <div class="user-info">
+                <img id="avatar" src="" alt="">
+                <div>
+                    <div id="status-text" class="status-text">読み込み中...</div>
+                    <div style="font-size: 0.7rem; color: #666; margin-top: 2px;">Discord Status</div>
+                </div>
+            </div>
+
+            <div id="activity-box" class="activity-box" style="display: none;">
+                <img id="game-icon" src="" alt="" style="display: none;">
+                <div class="activity-detail">
+                    <span id="activity-type" style="color:#888; display:block; font-size:0.7rem;"></span>
+                    <span id="game-name" style="font-weight:bold; color:#fff;"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="links">
+            <a href="https://www.youtube.com/@sizukudao" target="_blank" class="btn btn-yt">
+                <i class="fa-brands fa-youtube" style="color: #ff0000;"></i> YouTube
+            </a>
+            <a href="https://discord.gg/9gJdBF7KSP" target="_blank" class="btn btn-discord">
+                <i class="fa-brands fa-discord" style="color: #5865f2;"></i> Discord Server
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const DISCORD_ID = "1362754317773307956";
+
+        async function updateStatus() {
+            try {
+                const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
+                const { data } = await res.json();
+                
+                const avatar = document.getElementById('avatar');
+                avatar.src = `https://cdn.discordapp.com/avatars/${DISCORD_ID}/${data.discord_user.avatar}.png`;
+
+                const statusText = document.getElementById('status-text');
+                const statusMap = {
+                    'online': '<i class="fa-solid fa-circle" style="color: #43b581;"></i> オンライン',
+                    'idle': '<i class="fa-solid fa-circle" style="color: #faa61a;"></i> 離席中',
+                    'dnd': '<i class="fa-solid fa-circle" style="color: #f04747;"></i> 取り込み中',
+                    'offline': '<i class="fa-solid fa-circle" style="color: #747f8d;"></i> オフライン'
+                };
+                statusText.innerHTML = statusMap[data.discord_status] || '不明';
+
+                const activityBox = document.getElementById('activity-box');
+                const gameName = document.getElementById('game-name');
+                const gameIcon = document.getElementById('game-icon');
+                const activityType = document.getElementById('activity-type');
+
+                const custom = data.activities.find(a => a.type === 4);
+                const game = data.activities.find(a => a.type !== 4);
+
+                if (game || custom) {
+                    activityBox.style.display = 'flex';
+                    if (game) {
+                        const types = ["をプレイ中", "を配信中", "を聴いています", "を視聴中", "カスタム", "に参戦中"];
+                        activityType.innerText = types[game.type] || "をプレイ中";
+                        gameName.innerText = game.name;
+
+                        if (game.assets && game.assets.large_image) {
+                            gameIcon.src = game.assets.large_image.startsWith("mp:") 
+                                ? game.assets.large_image.replace(/mp:external\/.*\/https\//, "https://")
+                                : `https://cdn.discordapp.com/app-assets/${game.application_id}/${game.assets.large_image}.png`;
+                            gameIcon.style.display = 'block';
+                        } else { gameIcon.style.display = 'none'; }
+                    } else {
+                        activityType.innerText = "ステータス";
+                        gameName.innerText = (custom.emoji ? custom.emoji.name + " " : "") + (custom.state || "");
+                        gameIcon.style.display = 'none';
+                    }
+                } else {
+                    activityBox.style.display = 'none';
+                }
+            } catch (e) { console.error("Discordステータスの取得に失敗しました。"); }
+        }
+
+        updateStatus();
+        setInterval(updateStatus, 10000);
+    </script>
+</body>
+</html>
